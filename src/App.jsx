@@ -1,10 +1,16 @@
 import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import Navbar from './component/Navbar'
 
 function App() {
   return (
-    <main className="min-h-screen bg-black text-white grid place-items-center">
-      <h1 className="text-3xl font-light glow-text">Portfolio</h1>
-    </main>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
