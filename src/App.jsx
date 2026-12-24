@@ -2,8 +2,8 @@ import './App.css'
 
 function App() {
   return (
-    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-      <h1>Portfolio</h1>
+    <main className="min-h-screen bg-black text-white grid place-items-center">
+      <h1 className="text-3xl font-light glow-text">Portfolio</h1>
     </main>
   )
 }

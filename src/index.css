@@ -1,11 +1,19 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Outfit:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.nav-glow {
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.12);
 }
 
 body {
-  background-color: #000000;
-  color: #ffffff;
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: black;
+  font-family: "Outfit", sans-serif;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.35),
+    0 0 20px rgba(255, 255, 255, 0.15);
 }
