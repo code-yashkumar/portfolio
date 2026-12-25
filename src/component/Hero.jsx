@@ -1,4 +1,23 @@
+import { useEffect, useState } from "react";
+
 export default function Hero() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+
+    const updateTime = () => setTime(formatter.format(new Date()));
+
+    updateTime();
+    const interval = setInterval(updateTime, 60_000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="hero"
@@ -23,6 +42,19 @@ export default function Hero() {
           Full-stack developer building responsive web applications and thoughtful interfaces.
         </p>
       </main>
+
+      {/* Signature (desktop only) */}
+      <div className="absolute bottom-20 right-8 z-10 hidden md:block text-right opacity-80">
+        <p className="text-xl -mb-2 font-medium tracking-wide">Yash Kumar</p>
+        <p className="text-base opacity-70">IIITBH ’28</p>
+      </div>
+
+      {/* Footer UI */}
+      <div className="absolute inset-x-4 md:inset-x-6 bottom-4 md:bottom-6 z-10 flex flex-col md:flex-row items-center md:justify-between gap-2 text-xs tracking-wide opacity-80">
+        <span>{time}</span>
+        <span className="uppercase tracking-[0.3em]">Scroll to explore</span>
+        <span>IND</span>
+      </div>
     </section>
   );
 }
