@@ -3,6 +3,7 @@ import Stats from "./Stats";
 const GotBackground = ({ children }) => {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black">
+      {/* Tiled background */}
       <div
         className="absolute inset-0 bg-top bg-repeat"
         style={{
@@ -10,10 +11,34 @@ const GotBackground = ({ children }) => {
           backgroundSize: "220px 220px",
         }}
       />
-      <div className="absolute inset-0 bg-black/80" />
-      <div className="relative z-10 flex flex-col items-center justify-between min-h-screen p-6 text-center">
-        <div className="w-full max-w-6xl my-auto">{children}</div>
-        <div className="w-full"><Stats /></div>
+
+      {/* Dark overlays */}
+      <div className="absolute inset-0 bg-black/80 sm:bg-black/85" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_35%,rgba(0,0,0,0.85)_100%)]" />
+
+      {/* Content */}
+      <div
+        className="
+          relative z-10
+          flex flex-col
+          items-center
+          justify-between
+          min-h-screen
+          pt-8 sm:pt-12 md:pt-14
+          pb-6 sm:pb-8
+          px-4 sm:px-6 lg:px-8
+          text-center
+        "
+      >
+        {/* Hero Content */}
+        <div className="w-full max-w-6xl my-auto">
+          {children}
+        </div>
+
+        {/* Stats (NO margin-top) */}
+        <div className="w-full">
+          <Stats />
+        </div>
       </div>
     </section>
   );
