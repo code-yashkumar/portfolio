@@ -2,6 +2,7 @@ import Hero from '../component/Hero'
 import NoiseBackground from '../component/NoiseBackground'
 import GotBackground from '../component/GotBackground'
 import Skills from '../component/Skills'
+import Project from '../component/Project'
 
 const HomePage = () => {
   return (
@@ -23,8 +24,8 @@ const HomePage = () => {
           </GotBackground>
         </section>
         <Skills />
-        <section id="projects" className="min-h-screen flex items-center justify-center">
-          <p className="text-gray-400">Projects section placeholder</p>
+        <section id="projects">
+          <Project />
         </section>
         <section id="contact" className="min-h-screen flex items-center justify-center">
           <p className="text-gray-400">Contact section placeholder</p>
