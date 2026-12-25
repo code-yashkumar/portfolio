@@ -1,5 +1,6 @@
 import Hero from '../component/Hero'
 import NoiseBackground from '../component/NoiseBackground'
+import GotBackground from '../component/GotBackground'
 
 const HomePage = () => {
   return (
@@ -13,8 +14,12 @@ const HomePage = () => {
       </div>
 
       <div className="relative z-10">
-        <section id="about" className="min-h-screen flex items-center justify-center">
-          <p className="text-gray-400">About section placeholder</p>
+        <section id="about" className="relative min-h-screen">
+          <GotBackground>
+            <p className="max-w-5xl mx-auto text-center text-sm sm:text-base md:text-lg lg:text-[1.35rem] xl:text-[1.55rem] font-light italic leading-relaxed text-[#DDDAD4] py-4">
+              I build responsive web applications and design interfaces that prioritize clarity, performance, and real-world impact.
+            </p>
+          </GotBackground>
         </section>
         <section id="projects" className="min-h-screen flex items-center justify-center">
           <p className="text-gray-400">Projects section placeholder</p>
