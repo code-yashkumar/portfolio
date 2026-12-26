@@ -1,10 +1,14 @@
+import { useRef } from 'react'
 import Hero from '../component/Hero'
 import NoiseBackground from '../component/NoiseBackground'
 import GotBackground from '../component/GotBackground'
+import ScrollLitHeading from '../component/ScrollLitHeading'
 import Skills from '../component/Skills'
 import Project from '../component/Project'
 
 const HomePage = () => {
+  const sectionRef = useRef(null)
+
   return (
     <div className="m-3 min-h-screen bg-black text-white">
       <NoiseBackground />
@@ -16,12 +20,12 @@ const HomePage = () => {
       </div>
 
       <div className="relative z-10">
-        <section id="about" className="relative min-h-screen">
-          <GotBackground>
-            <p className="max-w-5xl mx-auto text-center text-sm sm:text-base md:text-lg lg:text-[1.35rem] xl:text-[1.55rem] font-light italic leading-relaxed text-[#DDDAD4] py-4">
-              I build responsive web applications and design interfaces that prioritize clarity, performance, and real-world impact.
-            </p>
-          </GotBackground>
+        <section id="about" ref={sectionRef} className="relative h-[400vh]">
+          <div className="sticky top-0 h-screen">
+            <GotBackground>
+              <ScrollLitHeading sectionRef={sectionRef} />
+            </GotBackground>
+          </div>
         </section>
         <Skills />
         <section id="projects">
