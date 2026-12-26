@@ -6,6 +6,7 @@ import ScrollLitHeading from '../component/ScrollLitHeading'
 import Skills from '../component/Skills'
 import Project from '../component/Project'
 import OurServices from '../component/Ourservices'
+import StickyCards from '../component/StickyCards'
 
 const HomePage = () => {
   const sectionRef = useRef(null)
@@ -29,7 +30,14 @@ const HomePage = () => {
           </div>
         </section>
         <Skills />
-        <OurServices />
+        <section id="">
+          <div className="hidden lg:block">
+            <StickyCards />
+          </div>
+          <div className="lg:hidden">
+            <OurServices />
+          </div>
+        </section>
         <section id="projects">
           <Project />
         </section>
