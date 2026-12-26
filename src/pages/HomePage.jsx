@@ -5,6 +5,7 @@ import GotBackground from '../component/GotBackground'
 import ScrollLitHeading from '../component/ScrollLitHeading'
 import Skills from '../component/Skills'
 import Project from '../component/Project'
+import OurServices from '../component/Ourservices'
 
 const HomePage = () => {
   const sectionRef = useRef(null)
@@ -28,6 +29,7 @@ const HomePage = () => {
           </div>
         </section>
         <Skills />
+        <OurServices />
         <section id="projects">
           <Project />
         </section>
