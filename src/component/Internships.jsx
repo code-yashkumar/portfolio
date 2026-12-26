@@ -1,0 +1,180 @@
+// TEMPLATE COMPONENT — kept commented out in src/pages/HomePage.jsx until you add your own internships.
+// To enable: replace the items in `internships` below with your data, then uncomment the import & section in HomePage.jsx.
+import React, { useState, useEffect, useCallback, memo } from "react";
+import { motion } from "framer-motion";
+
+const internships = [
+  {
+    company: "Li-mat Soft Solutions",
+    role: "Software Development Engineer Intern",
+    duration: "Feb 2025- Apr 2025",
+    description:
+      "Engineered a comprehensive health and wellness platform by developing role-based interfaces for clients and administrators using React.js, TypeScript, and Tailwind CSS. By authoring reusable components and e-commerce modules, I accelerated development cycles and ensured cross-platform design consistency. Furthermore, I streamlined data management and the design-to-development workflow by integrating REST APIs and GraphQL using Axios and React Query.",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6rUbbkfFpBSx0lcVoPNuU7aiQhaBP99zdgw&s",
+  },
+  {
+    company: "TIP2TRIP",
+    role: "Web Developer Intern and UI/UX Designer",
+    duration: "May 2025 – August 2024",
+    description:
+      "Led the end-to-end UI/UX lifecycle by leveraging user research from Google Analytics and Hotjar to design over 10 high-fidelity Figma prototypes, ultimately reducing user drop-off by 25%. I translated these designs into responsive, accessible frontend components while partnering closely with Product Managers to maintain design integrity. This collaborative approach ensured a consistent user experience and a streamlined workflow from initial concept to final launch.",
+    image: "/TriptoTrip.png",
+  },
+  {
+    company: "Wisonlect",
+    role: "UI/UX Intern",
+    duration: "Jul 2025 – Sep 2025",
+    description:
+      "Developed scalable, responsive UI components using React.js and Tailwind CSS while implementing usability testing loops to continuously refine product workflows. I enhanced digital presence by optimizing social media creatives with Figma and Adobe Illustrator, resulting in a 25% increase in engagement. Additionally, I collaborated with backend teams to ensure seamless REST API integration and automated marketing workflows using third-party APIs to significantly reduce manual overhead.",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgp4uO8hP7_3caurTtpzdoZob7BlqxuuAozg&s",
+  },
+];
+
+const CARD_OFFSET = 28;
+const SCALE_STEP = 0.04;
+const SWIPE_THRESHOLD = 80;
+const AUTO_SLIDE_DELAY = 6000;
+
+const InternshipCard = memo(({ internship, stackIndex, onSwipe }) => {
+  const isFront = stackIndex === 0;
+
+  return (
+    <motion.div
+      key={internship.company}
+      drag={isFront ? "x" : false}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.2}
+      onDragEnd={(e, info) => {
+        if (!isFront) return;
+        if (info.offset.x < -SWIPE_THRESHOLD) onSwipe(1);
+        else if (info.offset.x > SWIPE_THRESHOLD) onSwipe(-1);
+      }}
+      animate={{
+        scale: 1 - stackIndex * SCALE_STEP,
+        y: stackIndex * CARD_OFFSET,
+        rotateY: isFront ? 0 : -4,
+        opacity: isFront ? 1 : 0.65,
+      }}
+      transition={{
+        duration: 0.35,
+        ease: [0.25, 1, 0.5, 1],
+      }}
+      className={`absolute w-full max-w-4xl will-change-transform ${
+        isFront ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
+      }`}
+      style={{ zIndex: 10 - stackIndex }}
+    >
+      <div
+        className="flex flex-col md:flex-row gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl select-none"
+      >
+        <div className="w-full md:w-1/3">
+          <img
+            src={internship.image}
+            alt={internship.company}
+            className="rounded-xl object-cover w-full h-[180px] sm:h-[220px] md:h-[260px] bg-neutral-900"
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="w-full md:w-2/3">
+          <h3 className="text-xl sm:text-2xl font-semibold mb-1 text-white">
+            {internship.role}
+          </h3>
+          <p className="text-sm sm:text-base text-gray-400 mb-4 font-medium">
+            {internship.company} • {internship.duration}
+          </p>
+          <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+            {internship.description}
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  );
+});
+
+InternshipCard.displayName = "InternshipCard";
+
+const Internships = () => {
+  const [index, setIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const paginate = useCallback((dir) => {
+    setIndex((prev) => (prev + dir + internships.length) % internships.length);
+  }, []);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const interval = setInterval(() => {
+      paginate(1);
+    }, AUTO_SLIDE_DELAY);
+    return () => clearInterval(interval);
+  }, [index, isHovered, paginate]);
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === "ArrowLeft") paginate(-1);
+      if (e.key === "ArrowRight") paginate(1);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [paginate]);
+
+  return (
+    <section className="bg-black text-white py-20 sm:py-20 relative overflow-hidden">
+      <div className="text-center mb-12 sm:mb-20 px-4">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl italic font-light glow-text">
+          Internship <span className="italic">Experience</span>
+        </h2>
+        <p className="text-gray-400 mt-3 text-sm sm:text-base">
+          Hands-on industry experience building real-world products
+        </p>
+      </div>
+
+      <div
+        className="relative h-[500px] sm:h-[440px] lg:h-[390px] flex justify-center items-center px-4"
+        style={{ perspective: 1200 }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {[0, 1, 2].map((stackIndex) => {
+          const internship = internships[(index + stackIndex) % internships.length];
+
+          return (
+            <InternshipCard
+              key={internship.company}
+              internship={internship}
+              stackIndex={stackIndex}
+              onSwipe={paginate}
+            />
+          );
+        })}
+      </div>
+
+      <button
+        onClick={() => paginate(-1)}
+        aria-label="Previous internship"
+        className="hidden sm:flex absolute left-3 sm:left-6 lg:left-10 top-[60%] -translate-y-1/2 z-50 items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/10 hover:bg-white/20 active:scale-90 transition-all"
+      >
+        ←
+      </button>
+
+      <button
+        onClick={() => paginate(1)}
+        aria-label="Next internship"
+        className="hidden sm:flex absolute right-3 sm:right-6 lg:right-10 top-[60%] -translate-y-1/2 z-50 items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/10 hover:bg-white/20 active:scale-90 transition-all"
+      >
+        →
+      </button>
+
+      <div className="sm:hidden text-center mt-10 text-xs text-gray-500 tracking-widest uppercase">
+        — Swipe to navigate —
+      </div>
+    </section>
+  );
+};
+
+export default memo(Internships);

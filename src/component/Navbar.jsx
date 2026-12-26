@@ -31,7 +31,7 @@ export default function Navbar() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="text-lg text-white italic font-semibold nav-glow glow-text"
         >
-          Portfolio.
+          Yash.
         </button>
 
         <ul className="hidden md:flex gap-8 text-sm text-gray-300">
