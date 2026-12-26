@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -12,73 +12,84 @@ export default function StickyCards() {
 
   useEffect(() => {
     const lenis = new Lenis();
-    let rafId;
 
     function raf(time) {
       lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+      requestAnimationFrame(raf);
     }
-    rafId = requestAnimationFrame(raf);
+    requestAnimationFrame(raf);
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "+=250%",
-        scrub: 0.5,
-        pin: true,
-      },
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1000px)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "+=250%",
+          scrub: 0.5,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
+
+      // Header Fade In
+      tl.fromTo(
+        stickyHeaderRef.current,
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.25 }
+      );
+
+      // Container Scale (Using scale is much faster than width)
+      tl.fromTo(
+        cardContainerRef.current,
+        { scale: 1 },
+        { scale: 0.8, duration: 0.5, transformOrigin: "center" },
+        0
+      );
+
+      // Fake GAP using translateX
+      tl.to(
+        ".card",
+        {
+          x: (i) => [-35, 0, 35][i],
+          duration: 0.4,
+          ease: "power2.out",
+        },
+        0.3
+      );
+
+      // Card Flips
+      tl.to(
+        ".card",
+        {
+          rotationY: 180,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.inOut",
+        },
+        0.6
+      );
+
+      // Side Tilt
+      tl.to(
+        ["#card-1", "#card-3"],
+        {
+          y: 20,
+          rotationZ: (i) => [-12, 12][i],
+          duration: 0.5,
+          ease: "power2.out",
+        },
+        0.6
+      );
     });
 
-    tl.fromTo(
-      stickyHeaderRef.current,
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.25 }
-    );
-
-    tl.fromTo(
-      cardContainerRef.current,
-      { scale: 1 },
-      { scale: 0.8, duration: 0.5, transformOrigin: "center" },
-      0
-    );
-
-    tl.to(
-      ".card",
-      {
-        x: (i) => [-35, 0, 35][i],
-        duration: 0.4,
-        ease: "power2.out",
-      },
-      0.3
-    );
-
-    tl.to(
-      ".card",
-      {
-        rotationY: 180,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power2.inOut",
-      },
-      0.6
-    );
-
-    tl.to(
-      ["#card-1", "#card-3"],
-      {
-        y: 20,
-        rotationZ: (i) => [-12, 12][i],
-        duration: 0.5,
-        ease: "power2.out",
-      },
-      0.6
-    );
-
     return () => {
-      cancelAnimationFrame(rafId);
-      tl.kill();
       lenis.destroy();
+      ScrollTrigger.getAll().forEach(t => t.kill());
+      mm.revert();
     };
   }, []);
 
@@ -97,7 +108,7 @@ export default function StickyCards() {
           className="cards flex w-[75%] translate-y-24"
           style={{
             perspective: "1200px",
-            willChange: "transform",
+            willChange: "transform"
           }}
         >
           <Card
@@ -129,25 +140,28 @@ export default function StickyCards() {
   );
 }
 
-function Card({ id, img, title, desc, color }) {
+const Card = memo(function Card({ id, img, title, desc, color }) {
   return (
     <div
       id={id}
       className="card flex-1 aspect-[5/7] relative"
       style={{
         transformStyle: "preserve-3d",
-        backfaceVisibility: "hidden",
+        willChange: "transform",
+        backfaceVisibility: "hidden"
       }}
     >
+      {/* FRONT */}
       <div className="absolute inset-0" style={{ backfaceVisibility: "hidden", transform: "translateZ(1px)" }}>
-        <img src={img} alt="" className="w-full h-full object-cover" />
+        <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
       </div>
 
+      {/* BACK */}
       <div
         className={`absolute inset-0 flex flex-col justify-center p-8 ${color}`}
         style={{
           backfaceVisibility: "hidden",
-          transform: "rotateY(180deg) translateZ(1px)",
+          transform: "rotateY(180deg) translateZ(1px)"
         }}
       >
         <h3 className="text-3xl font-medium">{title}</h3>
@@ -155,4 +169,6 @@ function Card({ id, img, title, desc, color }) {
       </div>
     </div>
   );
-}
+});
+
+Card.displayName = "Card";
