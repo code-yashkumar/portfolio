@@ -9,6 +9,7 @@ import OurServices from '../component/Ourservices'
 import StickyCards from '../component/StickyCards'
 // Template only — uncomment this import and the #testimonials section below when adding real internships.
 // import Internships from '../component/Internships'
+import ProcessTimeline from '../component/ProcessTimeline'
 
 const HomePage = () => {
   const sectionRef = useRef(null)
@@ -48,6 +49,7 @@ const HomePage = () => {
         {/* <section id="testimonials">
           <Internships />
         </section> */}
+        <ProcessTimeline />
         <section id="contact" className="min-h-screen flex items-center justify-center">
           <p className="text-gray-400">Contact section placeholder</p>
         </section>
