@@ -75,7 +75,7 @@ export default function Hero() {
         </p>
 
         <p className="mt-3 max-w-lg mx-auto md:mx-0 text-sm md:text-base leading-relaxed opacity-80 glow-text">
-          Full-stack developer building responsive web applications and thoughtful interfaces.
+          Aspiring software developer specializing in full-stack web development, focused on building scalable applications and thoughtful UI/UX experiences.
         </p>
 
         {/* Resume Button & Profile Links */}
