@@ -1,6 +1,26 @@
+import { useRef } from "react";
+import emailjs from "@emailjs/browser";
+
 const Contact = () => {
-  const handleSubmit = (e) => {
+  const formRef = useRef();
+
+  const sendEmail = (e) => {
     e.preventDefault();
+    emailjs
+      .sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
+      .then(() => {
+        alert("Message sent successfully");
+        formRef.current.reset();
+      })
+      .catch((error) => {
+        alert("Failed to send message");
+        console.error(error);
+      });
   };
 
   return (
@@ -38,7 +58,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+          <form ref={formRef} onSubmit={sendEmail} className="space-y-5 sm:space-y-6">
             <div>
               <label className="block text-xs sm:text-sm text-gray-400 mb-2">Your Name</label>
               <input type="text" name="from_name" placeholder="Your name" required className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-white/30 text-sm sm:text-base" />
