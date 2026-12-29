@@ -1,3 +1,5 @@
+import React, { memo } from "react";
+
 const projects = [
   {
     id: "01",
@@ -9,45 +11,184 @@ const projects = [
     image: "/enyugma.jpg",
     live: "https://enyugma.iiitbh.ac.in",
   },
+  {
+    id: "02",
+    title: "Convocation Website",
+    subtitle: "Official 3rd Convocation 2026 web portal of IIIT Bhagalpur.",
+    description:
+      "Built the official portal for IIIT Bhagalpur’s 3rd Convocation using React, Vite, and Tailwind CSS with Supabase, live Google Sheets notices, automated Google Drive gallery syncing, route-level code splitting, Dark Reader isolation, and SEO structured data.",
+    tech: [
+      "ReactJS",
+      "Vite",
+      "TailwindCSS",
+      "Supabase",
+      "Google Sheets",
+      "Google Drive",
+    ],
+    image: "/convocation.jpg",
+    live: "https://convocation.iiitbh.ac.in",
+  },
+  {
+    id: "03",
+    title: "FoodConnect",
+    subtitle: "Full-stack food delivery platform with real-time order tracking.",
+    description:
+      "Engineered a full-stack MERN food delivery platform with Redux Toolkit, role-based access control (Users, Delivery Partners, Restaurant Managers), Socket.io real-time updates, interactive Leaflet delivery maps, Firebase Google OAuth, Razorpay payments, Cloudinary image uploads, and Nodemailer OTP notifications.",
+    tech: [
+      "ReactJS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.io",
+      "Redux Toolkit",
+      "Leaflet",
+      "Razorpay",
+      "Firebase",
+    ],
+    image: "/foodconnect.png",
+    live: "https://github.com/code-yashkumar/food_connect",
+  },
 ];
+
+const ProjectRow = memo(({ project, isLast }) => {
+  return (
+    <div>
+      <div
+        className="
+          group
+          grid
+          grid-cols-1
+          lg:grid-cols-[1.4fr_1.4fr_1fr]
+          gap-10 lg:gap-16
+          py-14 lg:py-18
+          items-start
+        "
+        style={{ contentVisibility: "auto", containIntrinsicSize: "0 400px" }}
+      >
+        {/* Image – FIRST on mobile */}
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="
+            order-1 lg:order-3
+            w-full
+            max-w-md
+            lg:w-96
+            mx-auto
+            rounded-xl
+            overflow-hidden
+            transition-transform duration-300 ease-out
+            group-hover:scale-[1.03]
+            group-hover:-translate-y-1
+            shadow-lg
+            will-change-transform
+            block
+          "
+        >
+          <img
+            src={project.image}
+            alt={project.title}
+            className="h-full w-full object-cover aspect-[16/10] bg-neutral-900"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+
+        {/* Left – Text */}
+        <div className="order-2 lg:order-1">
+          <span className="text-gray-500 block mb-3 text-sm font-mono">
+            {project.id}
+          </span>
+
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium mb-2 transition-colors duration-200 group-hover:text-white glow-text">
+            {project.title}
+          </h2>
+
+          <p className="text-gray-400 text-sm mb-4 lg:mb-6">
+            {project.subtitle}
+          </p>
+
+          <p className="text-gray-400 text-sm leading-relaxed max-w-lg transition-colors duration-200 group-hover:text-gray-300">
+            {project.description}
+          </p>
+
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              inline-flex items-center gap-2 mt-6 text-sm text-white
+              border-b border-transparent
+              transition-all duration-200
+              hover:border-white
+            "
+          >
+            View Live
+            <span className="transition-transform duration-200 group-hover:translate-x-1">
+              →
+            </span>
+          </a>
+        </div>
+
+        {/* Middle – Tech Stack */}
+        <div className="order-3 lg:order-2 lg:pt-12">
+          <h4 className="text-xs sm:text-sm uppercase tracking-widest text-gray-500 mb-4 font-mono">
+            Tech Stack
+          </h4>
+
+          <ul className="flex flex-wrap gap-2 sm:gap-3">
+            {project.tech.map((tech, i) => (
+              <li
+                key={i}
+                className="
+                  px-3 py-1
+                  border border-neutral-800
+                  bg-white/[0.02]
+                  rounded-full
+                  text-xs text-gray-300
+                  transition-colors duration-200
+                  group-hover:border-neutral-600
+                "
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Divider */}
+      {!isLast && <div className="h-px bg-neutral-800/80" />}
+    </div>
+  );
+});
+
+ProjectRow.displayName = "ProjectRow";
 
 const Project = () => {
   return (
     <section className="bg-black text-white px-4 sm:px-8 lg:px-20 pt-20 sm:pt-24 lg:pt-28">
+      {/* Header */}
       <div className="text-center mb-14 sm:mb-20">
         <h1 className="text-3xl sm:text-5xl lg:text-6xl italic font-light mb-4 glow-text">
           Projects
         </h1>
         <p className="text-gray-400 max-w-xl mx-auto text-sm sm:text-base">
-          A curated selection of projects showcasing my approach to problem-solving, design, and development.
+          A curated selection of projects showcasing my approach to
+          problem-solving, design, and development.
         </p>
       </div>
 
-      {projects.map((project) => (
-        <div key={project.id} className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 items-start border-b border-neutral-800/80 last:border-b-0">
-          <div>
-            <span className="text-gray-500 block mb-3 text-sm font-mono">{project.id}</span>
-            <h2 className="text-2xl sm:text-3xl font-medium mb-2">{project.title}</h2>
-            <p className="text-gray-400 text-sm mb-4">{project.subtitle}</p>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">{project.description}</p>
-            <ul className="flex flex-wrap gap-2 mb-6">
-              {project.tech.map((tech, i) => (
-                <li key={i} className="px-3 py-1 border border-neutral-800 rounded-full text-xs text-gray-300">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-sm text-white hover:underline">
-              View Live →
-            </a>
-          </div>
-          <a href={project.live} target="_blank" rel="noopener noreferrer" className="rounded-xl overflow-hidden shadow-lg block">
-            <img src={project.image} alt={project.title} className="w-full object-cover aspect-[16/10] bg-neutral-900" />
-          </a>
-        </div>
+      {projects.map((project, index) => (
+        <ProjectRow
+          key={project.id}
+          project={project}
+          isLast={index === projects.length - 1}
+        />
       ))}
     </section>
   );
 };
 
-export default Project;
+export default memo(Project);
