@@ -11,9 +11,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = useCallback((sectionId) => {
+  const scrollToSection = useCallback((sectionId, fallbackId) => {
     setOpen(false);
-    const el = document.getElementById(sectionId);
+    const el =
+      document.getElementById(sectionId) ||
+      (fallbackId ? document.getElementById(fallbackId) : null);
     if (!el) return;
     const offset = 100;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
@@ -37,7 +39,7 @@ export default function Navbar() {
         <ul className="hidden md:flex gap-8 text-sm text-gray-300">
           <li onClick={() => scrollToSection("about")} className="hover:text-white font-semibold cursor-pointer transition glow-text">About</li>
           <li onClick={() => scrollToSection("projects")} className="hover:text-white font-semibold cursor-pointer transition glow-text">Project</li>
-          <li onClick={() => scrollToSection("testimonials")} className="hover:text-white font-semibold cursor-pointer transition glow-text">Experience</li>
+          <li onClick={() => scrollToSection("testimonials", "projects")} className="hover:text-white font-semibold cursor-pointer transition glow-text">Experience</li>
         </ul>
 
         <button
@@ -59,7 +61,7 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4 text-sm text-gray-300">
             <li onClick={() => scrollToSection("about")} className="hover:text-white cursor-pointer">About</li>
             <li onClick={() => scrollToSection("projects")} className="hover:text-white cursor-pointer">Project</li>
-            <li onClick={() => scrollToSection("testimonials")} className="hover:text-white cursor-pointer">Reviews</li>
+            <li onClick={() => scrollToSection("testimonials", "projects")} className="hover:text-white cursor-pointer">Reviews</li>
             <li>
               <button onClick={() => scrollToSection("contact")} className="mt-2 w-full bg-white text-black py-2 rounded-lg">
                 Get In Touch
