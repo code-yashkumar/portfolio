@@ -13,8 +13,8 @@ const Stats = () => {
           px-4 sm:px-6 lg:px-0
         "
       >
-        {/* Stat 1 */}
-        <div className="flex flex-col sm:flex-row flex-1 gap-4 sm:gap-6">
+        {/* Stat 1 (hidden for now — uncomment when adding internships) */}
+        {/* <div className="flex flex-col sm:flex-row flex-1 gap-4 sm:gap-6">
           <div className="text-5xl sm:text-6xl lg:text-7xl font-light text-neutral-300 leading-none glow-text">
             03
           </div>
@@ -29,15 +29,15 @@ const Stats = () => {
               practices.
             </p>
           </div>
-        </div>
+        </div> */}
 
-        {/* Divider */}
-        <div className="hidden lg:block w-px bg-white/10" />
+        {/* Divider (uncomment with Stat 1) */}
+        {/* <div className="hidden lg:block w-px bg-white/10" /> */}
 
         {/* Stat 2 */}
         <div className="flex flex-col sm:flex-row flex-1 gap-4 sm:gap-6">
           <div className="text-5xl sm:text-6xl lg:text-7xl font-light text-neutral-300 leading-none glow-text">
-            05+
+            05
           </div>
           <div>
             <h4 className="mb-3 text-base sm:text-lg font-medium text-white glow-text text-left">
@@ -57,7 +57,7 @@ const Stats = () => {
         {/* Stat 3 */}
         <div className="flex flex-col sm:flex-row flex-1 gap-4 sm:gap-6">
           <div className="text-5xl sm:text-6xl lg:text-7xl font-light text-neutral-300 leading-none glow-text">
-            04
+            02
           </div>
           <div>
             <h4 className="mb-3 text-base sm:text-lg font-medium text-white glow-text text-left">
