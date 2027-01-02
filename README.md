@@ -1,89 +1,100 @@
-# Demo Agency - Portfolio & Service Showcase
+# Yash Kumar — Portfolio Website
 
-A modern, interactive portfolio website showcasing agency services, projects, and expertise. Built with React, Vite, and cutting-edge web technologies.
+Personal developer portfolio showcasing my projects, skills, achievements, and workflow. Built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, **GSAP**, and **Lenis**.
 
-##  Features
+## ✨ Features
 
-- **Hero Section**: Eye-catching hero with dynamic time display and smooth animations
-- **Services Showcase**: Responsive service cards with different layouts for mobile/desktop
-  - Small/Medium screens: Card-based service display
-  - Large screens: Interactive sticky card animations
-- **Project Portfolio**: Detailed project showcase with tech stacks and live links
-- **Statistics Section**: Company metrics and experience highlights
-- **Testimonials**: Client reviews and feedback
-- **Contact Form**: Easy-to-use contact section with integrated form
-- **Responsive Design**: Fully responsive across all device sizes
-- **Smooth Animations**: GSAP and Framer Motion powered animations
-- **Glowing Text Effects**: Custom glow-text utility for enhanced typography
+- **Hero Section**: Full-height sticky banner with a live IST clock, portrait backdrop, resume download, and quick links to LinkedIn, GitHub, LeetCode, and Codolio.
+- **About & Stats**: Scroll-lit character-by-character intro animation powered by Framer Motion, paired with an atmospheric background and key metrics.
+- **Skills & Expertise**: Responsive icon grid highlighting languages, frameworks, databases, and developer tools.
+- **Achievements & Recognition**:
+  - Desktop: Pinned 3-card 3D flip showcase powered by GSAP `ScrollTrigger` and Lenis smooth scrolling.
+  - Mobile & Tablet: Staggered Framer Motion reveal cards.
+- **Projects Showcase**: Featured projects with tech stack tags, custom cover thumbnails, and live/source links:
+  - **Enyugma Website** — Official techno-cultural fest website of IIIT Bhagalpur
+  - **Convocation Website** — Official 3rd Convocation 2026 web portal of IIIT Bhagalpur
+  - **FoodConnect** — Full-stack MERN food delivery platform with real-time tracking
+- **Process Timeline**: Interactive 3D mouse-tilt methodology cards (`Research`, `Design`, `Code`, `Launch`).
+- **Contact Form**: Working email form powered by EmailJS with inline status feedback and loading states.
+- **Smooth Navigation**: Floating glassmorphic navbar that morphs smoothly on scroll, with a mobile drawer menu and fallback section routing.
 
-##  Tech Stack
+## 🛠️ Tech Stack
 
-- **Frontend Framework**: React 19.2
-- **Build Tool**: Vite 7.2
-- **Styling**: Tailwind CSS 3.4 + PostCSS
-- **Animation Libraries**:
-  - GSAP 3.14 (advanced animations & scroll triggers)
-  - Framer Motion 12.23 (React component animations)
-  - Lenis 1.3 (smooth scrolling)
-- **Routing**: React Router DOM 7.11
-- **UI Components**: Lucide React (icons), Swiper (carousels)
-- **Code Quality**: ESLint
+- **Frontend:** React 19, Vite 7, React Router DOM 7
+- **Styling:** Tailwind CSS 3, PostCSS
+- **Animations & Scroll:** Framer Motion 12, GSAP 3 (`ScrollTrigger`), Lenis
+- **Icons:** Lucide React, React Icons
+- **Email Service:** EmailJS (`@emailjs/browser`)
+- **Linting:** ESLint 9
 
-##  Installation
+## 🚀 Getting Started
 
-1. **Clone the repository**
-   `bash
-   git clone <repository-url>
-   cd Demo-project
-   `
+### 1. Clone the repository
 
-2. **Install dependencies**
-   `bash
-   npm install
-   `
+```bash
+git clone https://github.com/code-yashkumar/portfolio.git
+cd portfolio
+```
 
-3. **Start development server**
-   `bash
-   npm run dev
-   `
-   The app will be available at `http://localhost:5173`
+### 2. Install dependencies
 
-##  Usage
+```bash
+npm install
+```
 
-### Development
-`bash
+### 3. Configure environment variables
+
+Copy `.env.example` to `.env` and add your EmailJS credentials:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+> Make sure your EmailJS template uses the fields `from_name`, `from_email`, and `message`.
+
+### 4. Run locally
+
+```bash
 npm run dev
-`
-Starts Vite dev server with hot module replacement (HMR).
+```
 
-### Production Build
-`bash
-npm run build
-`
-Creates optimized production build in `dist/` folder.
+Open `http://localhost:5173` in your browser.
 
-### Preview Build
-`bash
-npm run preview
-`
-Preview the production build locally.
+## 📜 Scripts
 
-### Linting
-`bash
-npm run lint
-`
-Runs ESLint to check code quality.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
+## 📁 Project Structure
 
+```text
+├── public/                 # Static assets, thumbnails, favicon, resume PDF
+├── src/
+│   ├── component/          # Navbar, Hero, About, Skills, Achievements, Projects, Process, Contact, Footer
+│   ├── pages/              # HomePage layout
+│   ├── App.jsx             # Router & global layout
+│   ├── index.css           # Fonts, Tailwind directives, utility classes
+│   └── main.jsx            # Entry point
+├── .env.example            # Required EmailJS environment variables
+├── index.html
+├── tailwind.config.js
+└── vite.config.js
+```
 
-##  License
+## 📬 Connect
 
-This project is open source and available under the MIT License.
+- **LinkedIn:** [linkedin.com/in/yash-kumar-1236a3395](https://www.linkedin.com/in/yash-kumar-1236a3395/)
+- **GitHub:** [github.com/code-yashkumar](https://github.com/code-yashkumar)
+- **LeetCode:** [leetcode.com/u/YashBLZ](https://leetcode.com/u/YashBLZ/)
+- **Codolio:** [codolio.com/profile/YashKr](https://codolio.com/profile/YashKr)
+- **Email:** [working.yashkumar@gmail.com](mailto:working.yashkumar@gmail.com)
 
-##  Author
+## 📄 License
 
-Created as a demonstration of modern web development practices and agency portfolio design.
-
----
-
-**Made with  using React + Vite**
+Open source and available under the [MIT License](https://opensource.org/licenses/MIT).
